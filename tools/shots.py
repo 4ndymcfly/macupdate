@@ -91,23 +91,28 @@ def shoot(src, dst, theme, title="macupdate-tui --demo", scale=2):
 
 def main():
     OUT.mkdir(exist_ok=True)
+    if len(sys.argv) == 3:  # shots.py console.ans console.png
+        return shoot(sys.argv[1], Path(sys.argv[2]).resolve(), "dark", "macupdate")
+    for lang, suffix in (("en", ""), ("es", "-es")):
+        render(lang, suffix)
+
+
+def render(lang, suffix):
     with tempfile.TemporaryDirectory() as tmp:
-        if len(sys.argv) == 3:  # shots.py console.ans console.png
-            return shoot(sys.argv[1], Path(sys.argv[2]).resolve(), "dark", "macupdate")
         subprocess.run(["go", "test", "-count=1", "-run", "^TestShots$", "."], cwd=ROOT, check=True,
-                       env={**os.environ, "SHOTS": tmp})
+                       env={**os.environ, "SHOTS": tmp, "SHOTS_LANG": lang})
         files = sorted(Path(tmp).glob("*.ans"))
         jobs = []
         for f in files:
             if f.stem.startswith("frame"):
                 jobs.append((f, f.with_suffix(".png"), "dark", "macupdate-tui --demo", 1))
             else:
-                jobs.append((f, OUT / (f.stem + ".png"), "dark"))
+                jobs.append((f, OUT / (f.stem + suffix + ".png"), "dark"))
         with ThreadPoolExecutor(6) as pool:
             list(pool.map(lambda j: shoot(*j), jobs))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "8", "-i", f"{tmp}/frame-%03d.png", "-vf",
                         "split[a][b];[a]palettegen=max_colors=160:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle",
-                        str(OUT / "demo.gif")], check=True)
+                        str(OUT / f"demo{suffix}.gif")], check=True)
 
 
 if __name__ == "__main__":

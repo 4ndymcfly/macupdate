@@ -17,7 +17,9 @@ func TestShots(t *testing.T) {
 	if dir == "" {
 		t.Skip("sin SHOTS")
 	}
-	speakEnglish(t)
+	if os.Getenv("SHOTS_LANG") != "es" {
+		speakEnglish(t)
+	}
 	const w, h = 124, 36
 	load := func() *model {
 		m := newModel(t.Context(), "", true)
