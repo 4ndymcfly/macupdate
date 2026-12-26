@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="macupdate logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241f3a"/><stop offset="1" stop-color="#14121f"/></linearGradient>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="54" fill="url(#b)" stroke="url(#g)" stroke-width="5"/>
+  <g fill="none" stroke="url(#g)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M62 112A68 68 0 0 1 183 88"/><path d="M187 55V91H151"/>
+    <path d="M194 144A68 68 0 0 1 73 168"/><path d="M69 201V165H105"/>
+  </g>
+  <path d="M101 129L121 149L157 109" fill="none" stroke="#4ade80" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
