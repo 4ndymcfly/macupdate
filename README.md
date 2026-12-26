@@ -20,7 +20,7 @@ One terminal dashboard for Homebrew, the App Store, Claude Code, Codex, macOS an
 - **Checks everything at once**: Homebrew formulae and casks, App Store apps, Claude Code, Codex, macOS updates and local Time Machine snapshots.
 - **Updates what you select**, with live progress, and verifies the installed version afterwards.
 - **Respects your open apps**: it asks before closing a window you are using, and puts every app back the way it was.
-- **Cleans up on request**: you see what would go and how much space it takes before anything is deleted.
+- **Cleans temporary files, if you want**: browser and developer caches, old downloads, leftovers of unfinished installs and its own old logs. The dashboard shows what would go and how much space it takes before deleting anything.
 - **Explains failures** in plain language: what happened, what it means and what to do next.
 - **English and Spanish**, following your Mac's language.
 
@@ -36,7 +36,7 @@ One terminal dashboard for Homebrew, the App Store, Claude Code, Codex, macOS an
 <table>
 <tr>
 <td width="50%"><picture><source media="(prefers-color-scheme: light)" srcset="assets/last-run-light.png"><img src="assets/last-run-dark.png" alt="Last run: why an update failed"></picture><br><b>Last run</b>: what failed, why, and what to do</td>
-<td width="50%"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cleanup-light.png"><img src="assets/cleanup-dark.png" alt="Cleanup window"></picture><br><b>Cleanup</b>: nothing is deleted until you confirm</td>
+<td width="50%"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cleanup-light.png"><img src="assets/cleanup-dark.png" alt="Cleanup window"></picture><br><b>Cleanup</b>: temporary files, caches and old versions; nothing goes until you confirm</td>
 </tr>
 <tr>
 <td><picture><source media="(prefers-color-scheme: light)" srcset="assets/history-light.png"><img src="assets/history-dark.png" alt="History with charts"></picture><br><b>History</b>: every run, its duration and the space freed</td>
@@ -46,7 +46,7 @@ One terminal dashboard for Homebrew, the App Store, Claude Code, Codex, macOS an
 
 | Key | Action | Key | Action |
 |---|---|---|---|
-| `↑` `↓` | move | `c` | cleanup |
+| `↑` `↓` | move | `c` | clean temporary files |
 | `space` / `a` | select one / all | `u` | refresh the Homebrew index |
 | `return` | update the selected | `s` | stop after the current item |
 | `1`–`6` | switch tabs | `?` | all the shortcuts |
@@ -129,6 +129,7 @@ The dashboard deletes only what you select in the cleanup window. **The console 
 | Podcasts | downloaded and streamed episodes | library and playback position |
 | Safari, Chrome (dashboard only) | cache | history, sessions, passwords |
 | Developer | Go build cache, VS Code installers and leftovers, Mole scans | code, extensions, settings |
+| macupdate logs | the oldest ones | the latest 5 (you can change it) |
 
 > [!WARNING]
 > If you have no external Time Machine disk, local snapshots may be your only way back to a deleted file. Leave Time Machine unselected in the dashboard, or use `--no-cleanup` in the console.
