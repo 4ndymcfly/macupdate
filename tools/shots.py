@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 CW, CH = 9, 19  # cell size in px
-THEMES = {"dark": ("#14121f", "#e5e7eb", "#3f4657"), "light": ("#ffffff", "#111827", "#c4c8d0")}
+THEMES = {"dark": ("#14121f", "#e5e7eb", "#3f4657")}
 SGR = re.compile(r"\x1b\[([\d;:]*)m|\x1b\][^\a\x1b]*(?:\a|\x1b\\)|\x1b\[[\d;?]*[A-Za-z]")
 BASIC = ["#1f2330", "#f87171", "#4ade80", "#fbbf24", "#60a5fa", "#a78bfa", "#22d3ee", "#e5e7eb"]
 
@@ -102,7 +102,7 @@ def main():
             if f.stem.startswith("frame"):
                 jobs.append((f, f.with_suffix(".png"), "dark", "macupdate-tui --demo", 1))
             else:
-                jobs.append((f, OUT / (f.stem + ".png"), f.stem.rsplit("-", 1)[1]))
+                jobs.append((f, OUT / (f.stem + ".png"), "dark"))
         with ThreadPoolExecutor(6) as pool:
             list(pool.map(lambda j: shoot(*j), jobs))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "8", "-i", f"{tmp}/frame-%03d.png", "-vf",

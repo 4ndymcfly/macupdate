@@ -28,19 +28,16 @@ One terminal dashboard for Homebrew, the App Store, Claude Code, Codex, macOS an
 
 `macupdate-tui` is the heart of the project: keyboard and mouse, dark and light terminals.
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/dashboard-light.png">
-  <img src="assets/dashboard-dark.png" alt="Dashboard: status of each component and list of pending updates">
-</picture>
+<img src="assets/dashboard-dark.png" alt="Dashboard: status of each component and list of pending updates">
 
 <table>
 <tr>
-<td width="50%"><picture><source media="(prefers-color-scheme: light)" srcset="assets/last-run-light.png"><img src="assets/last-run-dark.png" alt="Last run: why an update failed"></picture><br><b>Last run</b>: what failed, why, and what to do</td>
-<td width="50%"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cleanup-light.png"><img src="assets/cleanup-dark.png" alt="Cleanup window"></picture><br><b>Cleanup</b>: temporary files, caches and old versions; nothing goes until you confirm</td>
+<td width="50%"><img src="assets/last-run-dark.png" alt="Last run: why an update failed"><br><b>Last run</b>: what failed, why, and what to do</td>
+<td width="50%"><img src="assets/cleanup-dark.png" alt="Cleanup window"><br><b>Cleanup</b>: temporary files, caches and old versions; nothing goes until you confirm</td>
 </tr>
 <tr>
-<td><picture><source media="(prefers-color-scheme: light)" srcset="assets/history-light.png"><img src="assets/history-dark.png" alt="History with charts"></picture><br><b>History</b>: every run, its duration and the space freed</td>
-<td><picture><source media="(prefers-color-scheme: light)" srcset="assets/storage-light.png"><img src="assets/storage-dark.png" alt="Storage view"></picture><br><b>Storage</b>: what takes up space</td>
+<td><img src="assets/history-dark.png" alt="History with charts"><br><b>History</b>: every run, its duration and the space freed</td>
+<td><img src="assets/storage-dark.png" alt="Storage view"><br><b>Storage</b>: what takes up space</td>
 </tr>
 </table>
 

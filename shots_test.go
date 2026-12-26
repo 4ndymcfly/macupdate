@@ -19,10 +19,10 @@ func TestShots(t *testing.T) {
 	}
 	speakEnglish(t)
 	const w, h = 124, 36
-	load := func(dark bool) *model {
+	load := func() *model {
 		m := newModel(t.Context(), "", true)
 		m.nerd = false
-		m.t = newTheme(dark, false)
+		m.t = newTheme(true, false)
 		m.Update(tea.WindowSizeMsg{Width: w, Height: h})
 		for i, c := range components {
 			m.Update(resultMsg{m.gen, demoResult(c.id, time.Duration(i+4)*170*time.Millisecond)})
@@ -37,23 +37,21 @@ func TestShots(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	for _, theme := range []string{"dark", "light"} {
-		m := load(theme == "dark")
-		save("dashboard-"+theme, m)
-		for i, name := range map[int]string{tabRun: "last-run", tabHistory: "history", tabSpace: "storage"} {
-			m.goTab(i)
-			m.enter = 1
-			save(name+"-"+theme, m)
-		}
-		m.goTab(tabPanel)
+	m := load()
+	save("dashboard-dark", m)
+	for i, name := range map[int]string{tabRun: "last-run", tabHistory: "history", tabSpace: "storage"} {
+		m.goTab(i)
 		m.enter = 1
-		m.clean = shotTasks()
-		m.cleanCur = 5
-		save("cleanup-"+theme, m)
+		save(name+"-dark", m)
 	}
+	m.goTab(tabPanel)
+	m.enter = 1
+	m.clean = shotTasks()
+	m.cleanCur = 5
+	save("cleanup-dark", m)
 
 	// Una simulación completa, fotograma a fotograma, para la animación
-	m := load(true)
+	m = load()
 	n := 0
 	frame := func() { save(fmt.Sprintf("frame-%03d", n), m); n++ }
 	for range 8 {
