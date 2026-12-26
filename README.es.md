@@ -96,7 +96,7 @@ sudo cp -n /etc/pam.d/sudo_local.template /etc/pam.d/sudo_local
 sudo nano /etc/pam.d/sudo_local
 ```
 
-**Apple Watch** (lo que uso a diario), con el módulo de código abierto [pam-watchid](https://github.com/mostpinkest/pam-watchid). Los pasos, cómo comprobarlo y cómo deshacerlo están en mi guía (en inglés): [**sudo with your Apple Watch**](https://github.com/4ndymcfly/sudo-apple-watch). `pam-watchid` no es obra mía: todo el mérito es de [sus autores](#créditos).
+**Apple Watch** (lo que uso a diario), con el módulo de código abierto [pam-watchid](https://github.com/mostpinkest/pam-watchid). Los pasos, cómo comprobarlo y cómo deshacerlo están en mi guía: [**sudo con tu Apple Watch**](https://github.com/4ndymcfly/sudo-apple-watch/blob/main/README.es.md). `pam-watchid` no es obra mía: todo el mérito es de [sus autores](#créditos).
 
 ## Qué borra
 
